@@ -1,0 +1,164 @@
+Task 01 – Part1
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Date {
+private:
+    int month;
+    int day;
+    int year;
+
+    string getMonthName() const {
+        string names[12] = {"January", "February", "March", "April", "May", "June",
+                            "July", "August", "September", "October", "November", "December"};
+        return names[month - 1];
+    }
+
+public:
+    Date() : month(1), day(1), year(2000) {}
+
+    bool setMonth(int m) {
+        if (m < 1 || m > 12) {
+            cout << "Invalid month! Must be between 1 and 12." << endl;
+            return false;
+        }
+        month = m;
+        return true;
+    }
+
+    bool setDay(int d) {
+        if (d < 1 || d > 31) {
+            cout << "Invalid day! Must be between 1 and 31." << endl;
+            return false;
+        }
+        day = d;
+        return true;
+    }
+
+    void setYear(int y) {
+        year = y;
+    }
+
+    void printForm1() const {
+        cout << month << "/" << day << "/" << year << endl;
+    }
+
+    void printForm2() const {
+        cout << getMonthName() << " " << day << ", " << year << endl;
+    }
+
+    void printForm3() const {
+        cout << day << " " << getMonthName() << " " << year << endl;
+    }
+};
+
+int main() {
+    Date date;
+    int m, d, y;
+
+    do {
+        cout << "Enter month (1-12): ";
+        cin >> m;
+    } while (!date.setMonth(m));
+
+    do {
+        cout << "Enter day (1-31): ";
+        cin >> d;
+    } while (!date.setDay(d));
+
+    cout << "Enter year: ";
+    cin >> y;
+    date.setYear(y);
+
+    cout << endl;
+    date.printForm1();
+    date.printForm2();
+    date.printForm3();
+
+    return 0;} 
+Task 01 – Part 2
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Employee {
+private:
+    string name;
+    int idNumber;
+    string department;
+    string position;
+
+public:
+    Employee(string n, int id, string dept, string pos)
+        : name(n), idNumber(id), department(dept), position(pos) {}
+
+    Employee(string n, int id)
+        : name(n), idNumber(id), department(""), position("") {}
+
+    Employee()
+        : name(""), idNumber(0), department(""), position("") {}
+
+    void setName(string n) {
+        name = n;
+    }
+
+    void setIdNumber(int id) {
+        idNumber = id;
+    }
+
+    void setDepartment(string d) {
+        department = d;
+    }
+
+    void setPosition(string p) {
+        position = p;
+    }
+
+    string getName() const {
+        return name;
+    }
+
+    int getIdNumber() const {
+        return idNumber;
+    }
+
+    string getDepartment() const {
+        return department;
+    }
+
+    string getPosition() const {
+        return position;
+    }
+};
+
+void displayEmployee(const Employee &e) {
+    cout << e.getName() << "\t" << e.getIdNumber() << "\t"
+         << e.getDepartment() << "\t" << e.getPosition() << endl;
+}
+
+int main() {
+    Employee e1("Susan Meyers", 47899, "Accounting", "Vice President");
+    Employee e2("Mark Jones", 39119, "IT", "Programmer");
+    Employee e3("Jay Rogers", 81447, "Manufacturing", "Engineer");
+    Employee e4("Lionel Messi", 52362);
+    Employee e5;
+
+    e4.setDepartment("HR");
+    e4.setPosition("Manager");
+
+    e5.setName("Roger Federer");
+    e5.setIdNumber(54124);
+    e5.setDepartment("Finance");
+    e5.setPosition("Auditor");
+
+    cout << "Name\t\tID\tDepartment\tPosition" << endl;
+
+    displayEmployee(e1);
+    displayEmployee(e2);
+    displayEmployee(e3);
+    displayEmployee(e4);
+    displayEmployee(e5);
+
+    return 0;
+}
