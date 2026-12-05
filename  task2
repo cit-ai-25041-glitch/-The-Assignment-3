@@ -1,0 +1,101 @@
+Task 02
+#include <iostream>
+using namespace std;
+
+class Counter {
+private:
+    int i;
+
+public:
+    Counter() : i(0) {}
+
+    Counter(int a_val) : i(a_val) {}
+
+    ~Counter() {
+        cout << "Object is destroyed" << endl;
+    }
+
+    void setCounter(int a_intgr) {
+        i = a_intgr;
+    }
+
+    void reset() {
+        i = 0;
+    }
+
+    int getCounter() const {
+        return i;
+    }
+
+    void increment() {
+        i++;
+    }
+
+    void increment(int a_val) {
+        i += a_val;
+    }
+
+    void decrement() {
+        i--;
+    }
+
+    void decrement(int a_val) {
+        i -= a_val;
+    }
+};
+
+void printRectangle(int length, int width) {
+    for (Counter row; row.getCounter() < length; row.increment()) {
+        Counter col;
+
+        while (col.getCounter() < width) {
+            cout << "* ";
+            col.increment();
+        }
+
+        cout << endl;
+    }
+}
+
+void printRange(int start, int end) {
+    for (Counter c(start); c.getCounter() <= end; c.increment()) {
+        cout << c.getCounter() << " ";
+    }
+
+    cout << endl;
+}
+
+int main() {
+    int length, width, start, end;
+
+    cout << "Enter length: ";
+    cin >> length;
+
+    cout << "Enter width: ";
+    cin >> width;
+
+    printRectangle(length, width);
+
+    cout << "Enter start of range: ";
+    cin >> start;
+
+    cout << "Enter end of range: ";
+    cin >> end;
+
+    printRange(start, end);
+
+    Counter demo(5);
+
+    demo.increment(10);
+    demo.decrement(3);
+    demo.decrement();
+
+    cout << "Demo counter = " << demo.getCounter() << endl;
+
+    demo.setCounter(50);
+    demo.reset();
+
+    cout << "After reset = " << demo.getCounter() << endl;
+
+    return 0;
+}
